@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PayrollPro — Sistem Penggajian Karyawan</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+            >
+              <path
+                d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"
+              />
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-name">PayrollPro</span>
+            <span class="logo-sub">v2.0 — Indonesia</span>
+          </div>
+        </div>
+        <button
+          class="sidebar-toggle"
+          id="sidebarToggle"
+          title="Toggle Sidebar"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Menu Utama</div>
+        <ul>
+          <li>
+            <a href="#" class="nav-item active" data-page="dashboard">
+              <span class="nav-icon">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <rect x="3" y="3" width="7" height="7" />
+                  <rect x="14" y="3" width="7" height="7" />
+                  <rect x="14" y="14" width="7" height="7" />
+                  <rect x="3" y="14" width="7" height="7" />
+                </svg>
+              </span>
+              <span class="nav-label">Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item" data-page="karyawan">
+              <span class="nav-icon">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </span>
+              <span class="nav-label">Karyawan</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item" data-page="absensi">
+              <span class="nav-icon">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                  <path
+                    d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"
+                  />
+                </svg>
+              </span>
+              <span class="nav-label">Absensi</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item" data-page="penggajian">
+              <span class="nav-icon">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <line x1="12" y1="1" x2="12" y2="23" />
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                </svg>
+              </span>
+              <span class="nav-label">Penggajian</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item" data-page="riwayat">
+              <span class="nav-icon">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <polyline points="12 8 12 12 14 14" />
+                  <path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5" />
+                </svg>
+              </span>
+              <span class="nav-label">Riwayat Gaji</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="nav-section-label" style="margin-top: 1.5rem">Utilitas</div>
+        <ul>
+          <li>
+            <a href="#" class="nav-item" data-page="pph21">
+              <span class="nav-icon">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                  <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+              </span>
+              <span class="nav-label">Simulasi PPh 21</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="period-selector">
+          <label>Periode Aktif</label>
+          <select id="activePeriod">
+            <!-- Diisi JS -->
+          </select>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content" id="mainContent">
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-toggle" id="mobileToggle">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+            >
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div class="breadcrumb">
+            <span id="pageTitle">Dashboard</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-date" id="topbarDate"></div>
+          <div class="user-badge">
+            <div class="user-avatar">HR</div>
+            <span>Admin HR</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- PAGE: DASHBOARD -->
+      <section class="page active" id="page-dashboard">
+        <div class="page-header">
+          <h1>Dashboard Ringkasan</h1>
+          <p>Ikhtisar sistem penggajian periode aktif</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon stat-icon--blue">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Total Karyawan</span>
+              <span class="stat-value" id="statTotalKaryawan">0</span>
+              <span class="stat-sub">Aktif terdaftar</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon stat-icon--green">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <line x1="12" y1="1" x2="12" y2="23" />
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Total Pengeluaran Gaji</span>
+              <span class="stat-value" id="statTotalGaji">Rp 0</span>
+              <span class="stat-sub">Periode ini (diproses)</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon stat-icon--amber">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Kehadiran Rata-rata</span>
+              <span class="stat-value" id="statKehadiran">0%</span>
+              <span class="stat-sub">Dari data absensi</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon stat-icon--red">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Total Karyawan Alpa</span>
+              <span class="stat-value" id="statAlpa">0</span>
+              <span class="stat-sub">Periode ini</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Tables -->
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3>Karyawan Terdaftar</h3>
+              <button
+                class="btn btn-sm btn-primary"
+                onclick="navigateTo('karyawan')"
+              >
+                Lihat Semua
+              </button>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Nama</th>
+                    <th>Jabatan</th>
+                    <th>Status</th>
+                    <th>Gaji Pokok</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboardKaryawanTable">
+                  <tr>
+                    <td colspan="4" class="empty-state">Belum ada karyawan</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Ringkasan Absensi Bulan Ini</h3>
+              <button
+                class="btn btn-sm btn-outline"
+                onclick="navigateTo('absensi')"
+              >
+                Input Absensi
+              </button>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Nama</th>
+                    <th>Hadir</th>
+                    <th>Izin/Sakit</th>
+                    <th>Alpa</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboardAbsensiTable">
+                  <tr>
+                    <td colspan="4" class="empty-state">
+                      Belum ada data absensi
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE: KARYAWAN -->
+      <section class="page" id="page-karyawan">
+        <div class="page-header">
+          <div>
+            <h1>Manajemen Karyawan</h1>
+            <p>Kelola data karyawan perusahaan</p>
+          </div>
+          <button class="btn btn-primary" id="btnTambahKaryawan">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+            >
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            Tambah Karyawan
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="search-box">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                type="text"
+                id="searchKaryawan"
+                placeholder="Cari karyawan..."
+              />
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Nama Lengkap</th>
+                  <th>Jabatan</th>
+                  <th>Status Kerja</th>
+                  <th>PTKP</th>
+                  <th>Gaji Pokok</th>
+                  <th>Tunjangan</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="karyawanTable">
+                <tr>
+                  <td colspan="8" class="empty-state">
+                    Belum ada data karyawan. Klik "Tambah Karyawan" untuk
+                    memulai.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE: ABSENSI -->
+      <section class="page" id="page-absensi">
+        <div class="page-header">
+          <div>
+            <h1>Input Kehadiran Karyawan</h1>
+            <p>Catat kehadiran bulanan per karyawan</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 1.5rem">
+          <div class="card-header"><h3>Informasi Periode</h3></div>
+          <div class="form-grid" style="padding: 1.25rem 1.5rem">
+            <div class="form-group">
+              <label>Periode (Bulan/Tahun)</label>
+              <select id="absensiPeriode">
+                <!-- Diisi JS -->
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Potongan per Hari Alpa (Rp)</label>
+              <input type="number" id="potonganAlpa" value="100000" min="0" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3>Data Kehadiran</h3></div>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Nama Karyawan</th>
+                  <th>Hari Kerja</th>
+                  <th>Hadir</th>
+                  <th>Sakit/Izin</th>
+                  <th>Alpa</th>
+                  <th>Potongan Alpa</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="absensiTable">
+                <tr>
+                  <td colspan="7" class="empty-state">
+                    Tambah karyawan terlebih dahulu
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE: PENGGAJIAN -->
+      <section class="page" id="page-penggajian">
+        <div class="page-header">
+          <div>
+            <h1>Proses Penggajian</h1>
+            <p>Hitung dan proses gaji karyawan</p>
+          </div>
+          <div class="btn-group">
+            <select id="penggajianPeriode" class="select-inline"></select>
+            <button class="btn btn-primary" id="btnHitungSemua">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+              >
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+              </svg>
+              Hitung Semua
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-wrapper">
+            <table class="data-table" id="penggajianTable">
+              <thead>
+                <tr>
+                  <th>Nama Karyawan</th>
+                  <th>Gaji Pokok</th>
+                  <th>Tunjangan</th>
+                  <th>Gaji Bruto</th>
+                  <th>Pot. Absensi</th>
+                  <th>PPh 21/bln</th>
+                  <th>Take-Home Pay</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="penggajianBody">
+                <tr>
+                  <td colspan="9" class="empty-state">
+                    Pilih periode dan klik "Hitung Semua"
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE: RIWAYAT -->
+      <section class="page" id="page-riwayat">
+        <div class="page-header">
+          <div>
+            <h1>Riwayat Penggajian</h1>
+            <p>Rekap slip gaji yang telah diproses</p>
+          </div>
+          <div class="btn-group">
+            <select id="riwayatFilterPeriode" class="select-inline">
+              <option value="">Semua Periode</option>
+            </select>
+            <button class="btn btn-outline" id="btnExportRiwayat">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Export CSV
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Periode</th>
+                  <th>Nama Karyawan</th>
+                  <th>Jabatan</th>
+                  <th>Gaji Bruto</th>
+                  <th>PPh 21</th>
+                  <th>Take-Home Pay</th>
+                  <th>Tgl. Proses</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="riwayatTable">
+                <tr>
+                  <td colspan="8" class="empty-state">
+                    Belum ada riwayat penggajian
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE: PPH21 SIMULATOR -->
+      <section class="page" id="page-pph21">
+        <div class="page-header">
+          <div>
+            <h1>Simulasi Kalkulator PPh 21</h1>
+            <p>
+              Hitung estimasi pajak penghasilan berdasarkan TER (PMK 168/2023)
+            </p>
+          </div>
+        </div>
+
+        <div class="pph-layout">
+          <div class="card pph-form-card">
+            <div class="card-header"><h3>Parameter Perhitungan</h3></div>
+            <div class="pph-form" style="padding: 1.25rem 1.5rem">
+              <div class="form-group">
+                <label>Gaji Pokok (Rp)</label>
+                <input
+                  type="number"
+                  id="simGajiPokok"
+                  placeholder="Misal: 8000000"
+                  min="0"
+                />
+              </div>
+              <div class="form-group">
+                <label>Total Tunjangan (Rp)</label>
+                <input
+                  type="number"
+                  id="simTunjangan"
+                  placeholder="Misal: 2000000"
+                  min="0"
+                />
+              </div>
+              <div class="form-group">
+                <label>Status PTKP</label>
+                <select id="simPTKP">
+                  <option value="TK0">TK/0 — Tidak Kawin, 0 Tanggungan</option>
+                  <option value="TK1">TK/1 — Tidak Kawin, 1 Tanggungan</option>
+                  <option value="TK2">TK/2 — Tidak Kawin, 2 Tanggungan</option>
+                  <option value="TK3">TK/3 — Tidak Kawin, 3 Tanggungan</option>
+                  <option value="K0">K/0 — Kawin, 0 Tanggungan</option>
+                  <option value="K1">K/1 — Kawin, 1 Tanggungan</option>
+                  <option value="K2">K/2 — Kawin, 2 Tanggungan</option>
+                  <option value="K3">K/3 — Kawin, 3 Tanggungan</option>
+                  <option value="KI0">K/I/0 — Kawin, Istri Bekerja</option>
+                </select>
+              </div>
+              <button class="btn btn-primary btn-full" id="btnSimulasi">
+                Hitung PPh 21
+              </button>
+            </div>
+          </div>
+
+          <div class="card pph-result-card">
+            <div class="card-header"><h3>Hasil Simulasi</h3></div>
+            <div id="pphSimResult" style="padding: 1.25rem 1.5rem">
+              <div class="pph-placeholder">
+                <svg
+                  width="48"
+                  height="48"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+                <p>
+                  Isi parameter di sebelah kiri lalu klik
+                  <strong>Hitung PPh 21</strong>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 1.5rem">
+          <div class="card-header">
+            <h3>
+              Referensi Tabel TER (Tarif Efektif Rata-Rata) — PMK 168/2023
+            </h3>
+          </div>
+          <div style="padding: 1.25rem 1.5rem; overflow-x: auto">
+            <table class="data-table ter-table">
+              <thead>
+                <tr>
+                  <th>Penghasilan Bruto (per bulan)</th>
+                  <th>TK/0</th>
+                  <th>TK/1, K/0</th>
+                  <th>TK/2, K/1</th>
+                  <th>TK/3, K/2</th>
+                  <th>K/3</th>
+                </tr>
+              </thead>
+              <tbody id="terTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== MODAL: FORM KARYAWAN ===== -->
+    <div class="modal-overlay" id="modalKaryawan">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 id="modalKaryawanTitle">Tambah Karyawan Baru</h3>
+          <button class="modal-close" data-modal="modalKaryawan">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="karyawanId" />
+          <div class="form-grid">
+            <div class="form-group form-full">
+              <label>Nama Lengkap <span class="required">*</span></label>
+              <input
+                type="text"
+                id="inputNama"
+                placeholder="Masukkan nama lengkap"
+              />
+            </div>
+            <div class="form-group">
+              <label>Jabatan / Posisi <span class="required">*</span></label>
+              <input
+                type="text"
+                id="inputJabatan"
+                placeholder="Misal: Staff Keuangan"
+              />
+            </div>
+            <div class="form-group">
+              <label>Status Karyawan</label>
+              <select id="inputStatus">
+                <option value="Tetap">Karyawan Tetap</option>
+                <option value="Kontrak">Karyawan Kontrak</option>
+                <option value="Magang">Magang</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Status PTKP</label>
+              <select id="inputPTKP">
+                <option value="TK0">TK/0 — Tidak Kawin, 0 Tanggungan</option>
+                <option value="TK1">TK/1 — Tidak Kawin, 1 Tanggungan</option>
+                <option value="TK2">TK/2 — Tidak Kawin, 2 Tanggungan</option>
+                <option value="TK3">TK/3 — Tidak Kawin, 3 Tanggungan</option>
+                <option value="K0">K/0 — Kawin, 0 Tanggungan</option>
+                <option value="K1">K/1 — Kawin, 1 Tanggungan</option>
+                <option value="K2">K/2 — Kawin, 2 Tanggungan</option>
+                <option value="K3">K/3 — Kawin, 3 Tanggungan</option>
+                <option value="KI0">K/I/0 — Kawin, Istri Bekerja</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Gaji Pokok (Rp) <span class="required">*</span></label>
+              <input
+                type="number"
+                id="inputGajiPokok"
+                placeholder="Misal: 8000000"
+                min="0"
+              />
+            </div>
+            <div class="form-group">
+              <label>Total Tunjangan (Rp)</label>
+              <input
+                type="number"
+                id="inputTunjangan"
+                placeholder="Misal: 2000000"
+                min="0"
+                value="0"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" data-modal="modalKaryawan">
+            Batal
+          </button>
+          <button class="btn btn-primary" id="btnSimpanKaryawan">
+            Simpan Karyawan
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== MODAL: FORM ABSENSI ===== -->
+    <div class="modal-overlay" id="modalAbsensi">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>Input Kehadiran</h3>
+          <button class="modal-close" data-modal="modalAbsensi">&times;</button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="absensiKaryawanId" />
+          <div class="absensi-employee-info" id="absensiEmployeeInfo"></div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Hari Kerja (hari) <span class="required">*</span></label>
+              <input
+                type="number"
+                id="inputHariKerja"
+                placeholder="Misal: 22"
+                min="1"
+                max="31"
+              />
+            </div>
+            <div class="form-group">
+              <label>Jumlah Hadir (hari) <span class="required">*</span></label>
+              <input
+                type="number"
+                id="inputHadir"
+                placeholder="Misal: 20"
+                min="0"
+              />
+            </div>
+            <div class="form-group">
+              <label>Sakit / Izin (hari)</label>
+              <input
+                type="number"
+                id="inputSakitIzin"
+                placeholder="Misal: 1"
+                min="0"
+                value="0"
+              />
+            </div>
+            <div class="form-group">
+              <label>Alpa / Tanpa Keterangan (hari)</label>
+              <input
+                type="number"
+                id="inputAlpa"
+                placeholder="Misal: 1"
+                min="0"
+                value="0"
+              />
+            </div>
+          </div>
+          <div class="absensi-preview" id="absensiPreview"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" data-modal="modalAbsensi">
+            Batal
+          </button>
+          <button class="btn btn-primary" id="btnSimpanAbsensi">
+            Simpan Absensi
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== MODAL: SLIP GAJI ===== -->
+    <div class="modal-overlay" id="modalSlip">
+      <div class="modal modal-large">
+        <div class="modal-header">
+          <h3>Slip Gaji Karyawan</h3>
+          <div class="btn-group">
+            <button class="btn btn-outline btn-sm" id="btnCetakSlip">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+              >
+                <polyline points="6 9 6 2 18 2 18 9" />
+                <path
+                  d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"
+                />
+                <rect x="6" y="14" width="12" height="8" />
+              </svg>
+              Cetak / PDF
+            </button>
+            <button class="modal-close" data-modal="modalSlip">&times;</button>
+          </div>
+        </div>
+        <div class="modal-body" id="slipGajiContent">
+          <!-- Slip gaji diisi oleh JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== MODAL: KONFIRMASI HAPUS ===== -->
+    <div class="modal-overlay" id="modalKonfirmasi">
+      <div class="modal modal-sm">
+        <div class="modal-header">
+          <h3>Konfirmasi Hapus</h3>
+          <button class="modal-close" data-modal="modalKonfirmasi">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="confirm-icon">
+            <svg
+              width="48"
+              height="48"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#ef4444"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <line x1="15" y1="9" x2="9" y2="15" />
+              <line x1="9" y1="9" x2="15" y2="15" />
+            </svg>
+          </div>
+          <p id="konfirmasiText">Apakah Anda yakin ingin menghapus data ini?</p>
+          <p class="confirm-sub">Tindakan ini tidak dapat dibatalkan.</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" data-modal="modalKonfirmasi">
+            Batal
+          </button>
+          <button class="btn btn-danger" id="btnKonfirmasiHapus">
+            Ya, Hapus
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TOAST NOTIFICATION ===== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
